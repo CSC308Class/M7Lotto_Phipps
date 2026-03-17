@@ -197,6 +197,27 @@ class ViewController: UIViewController {
         numLabel7.textColor = .white
     }
     
+    func getColors(from number: Int?) -> (backgroundColor: UIColor, textColor: UIColor){
+        guard let number else{
+            return (UIColor.orange, UIColor.white)
+        }
+        
+        switch number {
+        case 1...10:
+            return(UIColor.red, UIColor.white)
+        case 11...20:
+            return(UIColor.green, UIColor.black)
+        case 21...30:
+            return(UIColor.blue, UIColor.white)
+        case 31...40:
+            return(UIColor.yellow, UIColor.black)
+        case 41...45:
+            return(UIColor.purple, UIColor.black)
+        default:
+            return (UIColor.orange, UIColor.white)
+        }
+        
+    }
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         
@@ -220,29 +241,14 @@ class ViewController: UIViewController {
             
             label.text = "\(sortedNums[index])" //String interpolation
             
-            switch sortedNums[index] {
-            case 1...10:
-                label.backgroundColor = .red
-                label.textColor = .white
-            case 11...20:
-                label.backgroundColor = .green
-                label.textColor = .black
-            case 21...30:
-                label.backgroundColor = .blue
-                label.textColor = .white
-            case 31...40:
-                label.backgroundColor = .yellow
-                label.textColor = .black
-            case 41...45:
-                label.backgroundColor = .purple
-                label.textColor = .black
-            default:
-                break
-            }
-            numLabel7.backgroundColor = .orange
-            numLabel7.textColor = .white
+            label.backgroundColor = getColors(from: sortedNums[index]).backgroundColor
+            label.textColor = getColors(from: sortedNums[index]).textColor
+            
             
         }
+        let colors = getColors(from: nil)
+        numLabel7.backgroundColor = colors.backgroundColor
+        numLabel7.textColor = colors.textColor
         
         
        
