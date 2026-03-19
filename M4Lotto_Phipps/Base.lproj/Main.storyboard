@@ -97,6 +97,13 @@
                         <outlet property="numLabel5" destination="YW7-4D-BKd" id="NPn-pG-vLD"/>
                         <outlet property="numLabel6" destination="aae-Jv-bmD" id="YgQ-Ac-k76"/>
                         <outlet property="numLabel7" destination="rwa-oG-aRo" id="bNj-Y8-bJ3"/>
+                        <outletCollection property="labels" destination="j3h-2g-Zk6" collectionClass="NSMutableArray" id="Zgb-GF-fkL"/>
+                        <outletCollection property="labels" destination="6VZ-BV-GEW" collectionClass="NSMutableArray" id="aO2-i3-Uvb"/>
+                        <outletCollection property="labels" destination="GSX-qO-ywa" collectionClass="NSMutableArray" id="EPf-UO-Qt7"/>
+                        <outletCollection property="labels" destination="onq-Ss-N0v" collectionClass="NSMutableArray" id="bj5-Aa-XAh"/>
+                        <outletCollection property="labels" destination="YW7-4D-BKd" collectionClass="NSMutableArray" id="oYS-BZ-W1c"/>
+                        <outletCollection property="labels" destination="aae-Jv-bmD" collectionClass="NSMutableArray" id="LYA-Nu-Pyg"/>
+                        <outletCollection property="labels" destination="rwa-oG-aRo" collectionClass="NSMutableArray" id="dH9-fE-XiJ"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>

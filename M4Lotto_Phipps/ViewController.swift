@@ -25,6 +25,8 @@ class ViewController: UIViewController {
     
     
     
+    @IBOutlet var labels: [UILabel]!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         
@@ -218,10 +220,23 @@ class ViewController: UIViewController {
         }
         
     }
-    override func viewWillAppear(_ animated: Bool) {
-        super.viewWillAppear(animated)
+    
+    override func viewWillTransition(to size: CGSize, with coordinator: any UIViewControllerTransitionCoordinator) {
+        coordinator.animate { _ in
+            for label in self.labels{
+                label.layer.cornerRadius = label.bounds.width / 2
+                
+                label.clipsToBounds = true
+                
+                
+            }
+        }
+
+    }
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
         
-        let labels = [numLabel1!, numLabel2!, numLabel3!, numLabel4!, numLabel5!, numLabel6!, numLabel7!]
+        
         
         var nums = [Int]()
         while nums.count < labels.count {
@@ -230,8 +245,9 @@ class ViewController: UIViewController {
                 nums.append(rndNum)
             }
         }
+        nums.sort()
         
-        let sortedNums = nums.sorted()
+        //let sortedNums = nums.sorted()
         
         //nums.sorted(by: >) // decending order
         for (index, label) in labels.enumerated(){
@@ -239,10 +255,10 @@ class ViewController: UIViewController {
             
             label.clipsToBounds = true
             
-            label.text = "\(sortedNums[index])" //String interpolation
+            label.text = "\(nums[index])" //String interpolation
             
-            label.backgroundColor = getColors(from: sortedNums[index]).backgroundColor
-            label.textColor = getColors(from: sortedNums[index]).textColor
+            label.backgroundColor = getColors(from: nums[index]).backgroundColor
+            label.textColor = getColors(from: nums[index]).textColor
             
             
         }
